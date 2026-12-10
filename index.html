@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    // Tema antes de pintar, para que no parpadee: crema por defecto, oscuro si se eligió.
-    try { if (localStorage.getItem("tema") === "oscuro") document.documentElement.dataset.tema = "oscuro"; } catch (e) {}
+    // Tema antes de pintar, para que no parpadee: morado oscuro por defecto, crema si se eligió.
+    try { if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.tema = "claro"; } catch (e) {}
   </script>
 </head>
 <body>
@@ -25,7 +25,7 @@
         <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
         <a href="#metodo" data-i18n="nav.metodo">Cómo trabajo</a>
         <a href="#trayectoria" data-i18n="nav.trayectoria">Trayectoria</a>
-        <button class="tema" type="button" aria-label="Modo oscuro" aria-pressed="false" data-i18n-attr="aria-label:tema.etiqueta">◐</button>
+        <button class="tema" type="button" aria-label="Modo oscuro" aria-pressed="true" data-i18n-attr="aria-label:tema.etiqueta">◐</button>
         <button class="idioma" type="button" lang="en" aria-label="Read in English">EN</button>
       </nav>
     </div>
@@ -35,12 +35,14 @@
     <section class="portada">
       <div class="envoltorio portada__rejilla">
         <div class="portada__texto">
+          <div class="presentacion">
           <div class="whoami">
             <p><span class="whoami__prompt" aria-hidden="true">~$</span> <span class="whoami__orden">whoami</span></p>
             <p class="whoami__salida">juan andrés · applied ai engineer · madrid</p>
           </div>
           <h1>Juan Andrés Mauricio</h1>
           <p class="entradilla" data-i18n="portada.entradilla">Trabajo en el Departamento de Inteligencia de FCC Servicios Ciudadanos. Mi día a día son los datos (Databricks, SQL y Power BI) y las herramientas de IA que construyo para el equipo.</p>
+          </div>
           <p class="enlaces"><a href="https://github.com/juandres117" target="_blank" rel="noopener">github ↗</a><a href="https://www.linkedin.com/in/juan-andr%C3%A9s-m-253076251/" target="_blank" rel="noopener">linkedin ↗</a></p>
         </div>
         <div class="portada__grafo">
@@ -76,20 +78,20 @@
         <article class="proyecto">
           <div class="proyecto__cabeza"><span class="proyecto__tipo" data-i18n="proyecto1.tipo">IA generativa</span></div>
           <h3 data-i18n="proyecto1.titulo">Asistente de análisis documental</h3>
-          <p data-i18n="proyecto1.texto">Herramienta que lee informes, extrae cada afirmación con su cita y compara en qué coinciden las fuentes. Incluye un asistente que responde citando documento y página.</p>
-          <ul class="etiquetas"><li>LLMs</li><li>RAG</li><li data-i18n="etiqueta.agentes">Agentes</li><li data-i18n="etiqueta.grafos">Grafos</li></ul>
+          <p data-i18n="proyecto1.texto">Herramienta que, con las APIs de los modelos de Azure AI Foundry, lee informes, extrae cada afirmación con su cita y compara en qué coinciden las fuentes. Incluye un asistente que responde citando documento y página.</p>
+          <ul class="etiquetas"><li>Azure AI Foundry</li><li>LLMs</li><li>RAG</li><li data-i18n="etiqueta.agentes">Agentes</li><li data-i18n="etiqueta.grafos">Grafos</li></ul>
         </article>
         <article class="proyecto">
           <div class="proyecto__cabeza"><span class="proyecto__tipo" data-i18n="proyecto2.tipo">Ingeniería de datos</span></div>
-          <h3 data-i18n="proyecto2.titulo">Plataforma de inteligencia en Databricks</h3>
-          <p data-i18n="proyecto2.texto">Integración de las APIs de varios proveedores de inteligencia, con ingesta automática en SQL y cuadros de mando en Power BI.</p>
+          <h3 data-i18n="proyecto2.titulo">Plataforma de integración de datos</h3>
+          <p data-i18n="proyecto2.texto">Integración de las APIs de distintos proveedores (inteligencia, indicadores económicos, alertas y más), con ingesta automática en bases de datos SQL y cuadros de mando en Power BI.</p>
           <ul class="etiquetas"><li>Databricks</li><li>SQL</li><li>Power BI</li><li>APIs</li></ul>
         </article>
         <article class="proyecto">
           <div class="proyecto__cabeza"><span class="proyecto__tipo" data-i18n="proyecto3.tipo">Automatización</span></div>
           <h3 data-i18n="proyecto3.titulo">Flujos del departamento</h3>
-          <p data-i18n="proyecto3.texto">Automatización de procesos internos del departamento, como el registro de indicadores y de las notas e informes que se publican.</p>
-          <ul class="etiquetas"><li>Python</li><li data-i18n="proyecto3.tipo">Automatización</li><li>KPIs</li></ul>
+          <p data-i18n="proyecto3.texto">Automatización de procesos internos del departamento, como el registro de indicadores y de las notas e informes que se publican, dentro del ecosistema de SharePoint, Power Automate y Copilot Studio.</p>
+          <ul class="etiquetas"><li>SharePoint</li><li>Power Automate</li><li>Copilot Studio</li></ul>
         </article>
       </div>
     </section>

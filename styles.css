@@ -1,18 +1,5 @@
 :root {
-  /* Crema y morado: tema por defecto. */
-  --fondo: #f3eee3;
-  --superficie: #faf7f0;
-  --texto: #1c1a24;
-  --texto-suave: #5c5766;
-  --borde: #e2dacb;
-  --acento: #5a4fc0;
-  --acento-suave: #e9e4f6;
-  --acento-linea: #c9c0e8;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-[data-tema="oscuro"] {
+  /* Morado oscuro: tema por defecto. */
   color-scheme: dark;
   --fondo: #0e0d14;
   --superficie: #16151f;
@@ -22,6 +9,21 @@
   --acento: #a59df0;
   --acento-suave: #221f3d;
   --acento-linea: #3d3870;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Crema y morado: se elige con el botón de tema. */
+[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #f3eee3;
+  --superficie: #faf7f0;
+  --texto: #1c1a24;
+  --texto-suave: #5c5766;
+  --borde: #e2dacb;
+  --acento: #5a4fc0;
+  --acento-suave: #e9e4f6;
+  --acento-linea: #c9c0e8;
 }
 
 * { box-sizing: border-box; }
@@ -89,7 +91,12 @@ p { margin: 0; }
 .portada { padding: 44px 0 32px; }
 .portada__rejilla { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
 .portada h1 { font-size: clamp(32px, 4.6vw, 52px); }
-.entradilla { margin-top: 14px; font-size: 16.5px; color: var(--texto-suave); max-width: 34ch; }
+/* La entradilla mide lo mismo que el nombre: el bloque se ajusta al h1 y el párrafo no aporta anchura. */
+.presentacion { width: fit-content; max-width: 100%; }
+.portada h1 { white-space: nowrap; }
+.entradilla { margin-top: 14px; font-size: 16.5px; color: var(--texto-suave); width: 0; min-width: 100%; }
+/* Texto justificado, con guiones para que no queden huecos grandes. */
+.entradilla, .pilar p, .proyecto p, .metodo p, .linea p { text-align: justify; hyphens: auto; }
 .enlaces { display: flex; gap: 18px; font-family: var(--mono); font-size: 13px; }
 .portada .enlaces { margin-top: 20px; }
 .enlaces a { color: var(--texto-suave); text-decoration: none; border-bottom: 1px solid var(--borde); }
@@ -169,4 +176,10 @@ p { margin: 0; }
 @media (max-width: 400px) {
   .menu { gap: 12px; font-size: 13px; }
   .tema, .idioma { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .portada h1 { white-space: normal; }
+  /* En columnas tan estrechas el justificado deja huecos grandes entre palabras. */
+  .entradilla, .pilar p, .proyecto p, .metodo p, .linea p { text-align: left; }
 }

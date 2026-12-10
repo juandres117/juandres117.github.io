@@ -18,15 +18,15 @@
     "proyectos.titulo": "What I've worked on",
     "proyecto1.tipo": "Generative AI",
     "proyecto1.titulo": "Document analysis assistant",
-    "proyecto1.texto": "A tool that reads reports, extracts each claim with its citation and compares where the sources agree. It includes an assistant that answers citing document and page.",
+    "proyecto1.texto": "A tool that uses the APIs of the models in Azure AI Foundry to read reports, extract each claim with its citation and compare where the sources agree. It includes an assistant that answers citing document and page.",
     "etiqueta.agentes": "Agents",
     "etiqueta.grafos": "Graphs",
     "proyecto2.tipo": "Data engineering",
-    "proyecto2.titulo": "Intelligence platform on Databricks",
-    "proyecto2.texto": "Integration of several intelligence providers' APIs, with automated ingestion into SQL and Power BI dashboards.",
+    "proyecto2.titulo": "Data integration platform",
+    "proyecto2.texto": "Integration of APIs from different providers (intelligence, economic indicators, alerts and more), with automated ingestion into SQL databases and reporting through Power BI dashboards.",
     "proyecto3.tipo": "Automation",
     "proyecto3.titulo": "Department workflows",
-    "proyecto3.texto": "Automation of internal department processes, such as logging KPIs and the notes and reports it publishes.",
+    "proyecto3.texto": "Automation of internal department processes, such as logging KPIs and the notes and reports it publishes, within the SharePoint, Power Automate and Copilot Studio ecosystem.",
     "metodo.etiqueta": "Method",
     "metodo1.titulo": "Question first",
     "metodo1.texto": "Before writing code, I define which decision the tool has to support.",
@@ -81,21 +81,21 @@
   if (guardado === "en") aplicar("en");
 })();
 
-// Botón de tema: crema por defecto; el modo oscuro se recuerda en este navegador.
+// Botón de tema: morado oscuro por defecto; el modo crema se recuerda en este navegador.
 // Avisa con el evento "tema" para que los fondos animados vuelvan a leer los colores.
 (function () {
   const boton = document.querySelector(".tema");
   if (!boton) return;
   const raiz = document.documentElement;
   function pintarBoton() {
-    const oscuro = raiz.dataset.tema === "oscuro";
+    const oscuro = raiz.dataset.tema !== "claro";
     // Botón de alternar: el nombre («Modo oscuro», lo traduce el bloque de idioma) no cambia;
     // solo cambia el estado «pulsado».
     boton.setAttribute("aria-pressed", String(oscuro));
   }
   boton.addEventListener("click", () => {
-    const oscuro = raiz.dataset.tema !== "oscuro";
-    if (oscuro) raiz.dataset.tema = "oscuro"; else delete raiz.dataset.tema;
+    const oscuro = raiz.dataset.tema === "claro";
+    if (oscuro) delete raiz.dataset.tema; else raiz.dataset.tema = "claro";
     try { localStorage.setItem("tema", oscuro ? "oscuro" : "claro"); } catch (e) {}
     pintarBoton();
     document.dispatchEvent(new Event("tema"));
@@ -119,16 +119,16 @@
     { id: "apis", texto: "APIs", x: 0.08, y: 0.5, capa: 0 },
     { id: "informes", texto: "Informes", en: "Reports", x: 0.08, y: 0.82, capa: 0 },
     { id: "databricks", texto: "Databricks", x: 0.36, y: 0.3, capa: 1 },
-    { id: "sql", texto: "SQL", x: 0.36, y: 0.7, capa: 1 },
+    { id: "bd", texto: "Bases de datos", en: "Databases", x: 0.36, y: 0.7, capa: 1 },
     { id: "llm", texto: "LLM", x: 0.64, y: 0.16, capa: 2 },
     { id: "rag", texto: "RAG", x: 0.62, y: 0.5, capa: 2 },
     { id: "agentes", texto: "Agentes", en: "Agents", x: 0.64, y: 0.84, capa: 2 },
     { id: "decision", texto: "Decisión", en: "Decision", x: 0.9, y: 0.5, capa: 3, principal: true },
   ];
   const aristas = [
-    ["osint", "databricks"], ["apis", "databricks"], ["apis", "sql"], ["informes", "sql"],
-    ["informes", "rag"], ["databricks", "llm"], ["databricks", "rag"], ["sql", "rag"],
-    ["sql", "agentes"], ["llm", "decision"], ["rag", "decision"], ["agentes", "decision"],
+    ["osint", "databricks"], ["apis", "databricks"], ["apis", "bd"], ["informes", "bd"],
+    ["informes", "rag"], ["databricks", "llm"], ["databricks", "rag"], ["bd", "rag"],
+    ["bd", "agentes"], ["llm", "decision"], ["rag", "decision"], ["agentes", "decision"],
     ["llm", "rag"], ["rag", "agentes"],
   ];
   const porId = Object.fromEntries(nodos.map((n, i) => [n.id, { ...n, fase: i * 1.3 }]));
