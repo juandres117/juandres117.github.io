@@ -12,6 +12,7 @@
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <canvas id="fondo" aria-hidden="true"></canvas>
 
   <header class="cabecera">
     <div class="envoltorio cabecera__fila">
@@ -29,7 +30,10 @@
     <section class="portada">
       <div class="envoltorio portada__rejilla">
         <div class="portada__texto">
-          <p class="etiqueta">Applied AI Engineer · Madrid</p>
+          <div class="whoami">
+            <p><span class="whoami__prompt" aria-hidden="true">~$</span> <span class="whoami__orden">whoami</span></p>
+            <p class="whoami__salida">juan andrés · applied ai engineer · madrid</p>
+          </div>
           <h1>Conecto datos, agentes y criterio.</h1>
           <p class="entradilla">Soy Juan Andrés Mauricio. Construyo herramientas de IA para equipos de inteligencia: de la fuente al informe, con trazabilidad en cada paso.</p>
           <div class="acciones">
