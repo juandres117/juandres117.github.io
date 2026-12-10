@@ -90,19 +90,12 @@ p { margin: 0; }
 .portada__rejilla { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
 .portada h1 { font-size: clamp(32px, 4.6vw, 52px); }
 .entradilla { margin-top: 14px; font-size: 16.5px; color: var(--texto-suave); max-width: 34ch; }
-.acciones { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+.enlaces { display: flex; gap: 18px; font-family: var(--mono); font-size: 13px; }
+.portada .enlaces { margin-top: 20px; }
+.enlaces a { color: var(--texto-suave); text-decoration: none; border-bottom: 1px solid var(--borde); }
+.enlaces a:hover { color: var(--acento); border-color: var(--acento); }
 .portada__grafo { position: relative; height: 340px; }
 #grafo { width: 100%; height: 100%; display: block; }
-
-.boton {
-  display: inline-flex; align-items: center; height: 38px; padding: 0 16px;
-  border: 1px solid var(--borde); border-radius: 9px; text-decoration: none;
-  font-size: 14px; font-weight: 500; background: var(--superficie);
-  transition: border-color .2s, transform .2s;
-}
-.boton:hover { border-color: var(--acento); transform: translateY(-1px); }
-.boton--lleno { background: var(--acento); border-color: var(--acento); color: #fff; }
-[data-tema="oscuro"] .boton--lleno { color: #0e0d14; }
 
 .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-bottom: 8px; }
 .pilar { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 18px; }
@@ -148,10 +141,6 @@ p { margin: 0; }
 .linea h3 { font-size: 16px; margin-bottom: 2px; }
 .linea p { color: var(--texto-suave); font-size: 14px; }
 
-.contacto { text-align: center; padding-bottom: 24px; }
-.acciones--centro { justify-content: center; margin-top: 0; }
-.contacto p:not(.etiqueta) { color: var(--texto-suave); margin: 10px auto 20px; max-width: 46ch; }
-
 .pie {
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   border-top: 1px solid var(--borde); padding: 18px 0 28px; margin-top: 36px;
@@ -170,7 +159,7 @@ p { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .boton, .proyecto { transition: none; }
+  .proyecto { transition: none; }
   .whoami__orden { animation: none; width: auto; }
   .whoami__salida { animation: none; opacity: 1; }
   .whoami p:first-child::after { animation: none; }
@@ -179,6 +168,5 @@ p { margin: 0; }
 .idioma { width: auto; min-width: 30px; padding: 0 6px; font-size: 11px; letter-spacing: 0.04em; }
 @media (max-width: 400px) {
   .menu { gap: 12px; font-size: 13px; }
-  .menu a:nth-child(2) { display: none; }
   .tema, .idioma { margin-left: 0; }
 }
