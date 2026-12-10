@@ -1,3 +1,116 @@
+// Idioma: el HTML está en español; el inglés se aplica desde este diccionario.
+// Se recuerda en este navegador y avisa con el evento "idioma" (lo usa el grafo).
+(function () {
+  const boton = document.querySelector(".idioma");
+  if (!boton) return;
+  const EN = {
+    "saltar": "Skip to content",
+    "nav.proyectos": "Projects",
+    "nav.metodo": "How I work",
+    "nav.trayectoria": "Background",
+    "nav.contacto": "Contact",
+    "portada.titulo": "I connect data, agents and judgment.",
+    "portada.entradilla": "I'm Juan Andrés Mauricio. I build AI tools for intelligence teams: from source to report, with traceability at every step.",
+    "portada.verProyectos": "See projects",
+    "pilar1.titulo": "Intelligence",
+    "pilar1.texto": "I work in an intelligence department. I know the question behind every data point and what decision-makers need.",
+    "pilar2.titulo": "Data",
+    "pilar2.texto": "I automate how information is collected and processed: APIs, Databricks, SQL and Power BI dashboards.",
+    "pilar3.titulo": "Applied AI",
+    "pilar3.texto": "I design tools with LLMs, RAG and agents that read for you, pull out what matters and always cite the source.",
+    "proyectos.titulo": "What I build",
+    "proyecto1.tipo": "Generative AI",
+    "proyecto1.titulo": "Document analysis assistant",
+    "proyecto1.texto": "A tool that reads large volumes of reports, extracts every relevant claim with its citation and shows where the sources agree. It includes a conversational assistant that answers citing document and page.",
+    "etiqueta.agentes": "Agents",
+    "etiqueta.grafos": "Graphs",
+    "proyecto2.tipo": "Data engineering",
+    "proyecto2.titulo": "Intelligence platform on Databricks",
+    "proyecto2.texto": "Integration of APIs from several intelligence providers with automated ingestion into SQL, feeding Power BI dashboards that support decision-making.",
+    "proyecto3.tipo": "Automation",
+    "proyecto3.titulo": "Department workflows",
+    "proyecto3.texto": "Automation of internal processes, such as tracking KPIs and managing the notes and reports the department publishes, to cut manual work and gain traceability.",
+    "metodo.etiqueta": "Method",
+    "metodo1.titulo": "Question first",
+    "metodo1.texto": "Before writing any code, I define which decision the tool must support and under what rules.",
+    "metodo2.titulo": "AI proposes, people decide",
+    "metodo2.texto": "Unclear cases go through human review. The analyst's decision prevails.",
+    "metodo3.titulo": "Always with the source",
+    "metodo3.texto": "Every data point and every answer carries its origin, so it can be checked.",
+    "metodo4.titulo": "Multiple agents, cross-review",
+    "metodo4.texto": "I build by coordinating AI agents that review each other's work, and nothing counts as done without tests.",
+    "trayectoria.titulo": "Where I come from",
+    "linea1.fecha": "2025 — present",
+    "linea1.titulo": "Intelligence Department · FCC Servicios Ciudadanos",
+    "linea1.texto": "AI tools, data engineering and cyber threat intelligence.",
+    "linea2.titulo": "Internship · FCC Servicios Ciudadanos",
+    "linea2.texto": "Integration of intelligence sources and dashboards with the Elastic Stack.",
+    "linea3.fecha": "Education",
+    "linea3.titulo": "Mathematics and Computer Engineering · University of Granada",
+    "linea3.texto": "Further training in OSINT and intelligence (LISA Institute).",
+    "contacto.titulo": "Let's talk applied AI",
+    "contacto.texto": "If you'd like to discuss an idea about AI, data or intelligence, find me on LinkedIn.",
+    "contacto.linkedin": "Go to LinkedIn",
+    "contacto.github": "View GitHub",
+    "pie.texto": "Handmade, with help from agents.",
+    "nav.etiqueta": "Main",
+    "pilares.etiqueta": "What I do",
+    "grafo.etiqueta": "Animated network: information sources flowing through data and AI to a decision",
+    "tema.etiqueta": "Dark mode",
+    "meta.descripcion": "Applied AI Engineer in Madrid. I build tools with LLMs, agents and data for intelligence teams."
+  };
+  const raiz = document.documentElement;
+  const textos = Array.from(document.querySelectorAll("[data-i18n]")).map((el) => ({ el, clave: el.dataset.i18n, es: el.textContent }));
+  const atributos = Array.from(document.querySelectorAll("[data-i18n-attr]")).map((el) => {
+    const [nombre, clave] = el.dataset.i18nAttr.split(":");
+    return { el, nombre, clave, es: el.getAttribute(nombre) };
+  });
+
+  function aplicar(idioma) {
+    const en = idioma === "en";
+    raiz.lang = en ? "en" : "es";
+    textos.forEach((t) => { t.el.textContent = en && EN[t.clave] ? EN[t.clave] : t.es; });
+    atributos.forEach((a) => { a.el.setAttribute(a.nombre, en && EN[a.clave] ? EN[a.clave] : a.es); });
+    // El botón muestra el idioma al que se cambia, escrito en ese idioma.
+    boton.textContent = en ? "ES" : "EN";
+    boton.lang = en ? "es" : "en";
+    boton.setAttribute("aria-label", en ? "Leer en español" : "Read in English");
+    document.dispatchEvent(new Event("idioma"));
+  }
+
+  boton.addEventListener("click", () => {
+    const idioma = raiz.lang === "en" ? "es" : "en";
+    try { localStorage.setItem("idioma", idioma); } catch (e) {}
+    aplicar(idioma);
+  });
+
+  let guardado = null;
+  try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+  if (guardado === "en") aplicar("en");
+})();
+
+// Botón de tema: crema por defecto; el modo oscuro se recuerda en este navegador.
+// Avisa con el evento "tema" para que los fondos animados vuelvan a leer los colores.
+(function () {
+  const boton = document.querySelector(".tema");
+  if (!boton) return;
+  const raiz = document.documentElement;
+  function pintarBoton() {
+    const oscuro = raiz.dataset.tema === "oscuro";
+    // Botón de alternar: el nombre («Modo oscuro», lo traduce el bloque de idioma) no cambia;
+    // solo cambia el estado «pulsado».
+    boton.setAttribute("aria-pressed", String(oscuro));
+  }
+  boton.addEventListener("click", () => {
+    const oscuro = raiz.dataset.tema !== "oscuro";
+    if (oscuro) raiz.dataset.tema = "oscuro"; else delete raiz.dataset.tema;
+    try { localStorage.setItem("tema", oscuro ? "oscuro" : "claro"); } catch (e) {}
+    pintarBoton();
+    document.dispatchEvent(new Event("tema"));
+  });
+  pintarBoton();
+})();
+
 (function () {
   const canvas = document.getElementById("grafo");
   if (!canvas) return;
@@ -6,17 +119,19 @@
   let quieto = preferencia.matches;
   let fotograma = null;
 
+  const enIngles = () => document.documentElement.lang === "en";
+
   // Capas: de la fuente a la decisión.
   const nodos = [
     { id: "osint", texto: "OSINT", x: 0.08, y: 0.18, capa: 0 },
     { id: "apis", texto: "APIs", x: 0.08, y: 0.5, capa: 0 },
-    { id: "informes", texto: "Informes", x: 0.08, y: 0.82, capa: 0 },
+    { id: "informes", texto: "Informes", en: "Reports", x: 0.08, y: 0.82, capa: 0 },
     { id: "databricks", texto: "Databricks", x: 0.36, y: 0.3, capa: 1 },
     { id: "sql", texto: "SQL", x: 0.36, y: 0.7, capa: 1 },
     { id: "llm", texto: "LLM", x: 0.64, y: 0.16, capa: 2 },
     { id: "rag", texto: "RAG", x: 0.62, y: 0.5, capa: 2 },
-    { id: "agentes", texto: "Agentes", x: 0.64, y: 0.84, capa: 2 },
-    { id: "decision", texto: "Decisión", x: 0.9, y: 0.5, capa: 3, principal: true },
+    { id: "agentes", texto: "Agentes", en: "Agents", x: 0.64, y: 0.84, capa: 2 },
+    { id: "decision", texto: "Decisión", en: "Decision", x: 0.9, y: 0.5, capa: 3, principal: true },
   ];
   const aristas = [
     ["osint", "databricks"], ["apis", "databricks"], ["apis", "sql"], ["informes", "sql"],
@@ -121,7 +236,7 @@
       ctx.strokeStyle = colores.acento; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = n.principal ? colores.texto : colores.textoSuave;
-      ctx.fillText(n.texto, x, y + r + 14);
+      ctx.fillText(enIngles() && n.en ? n.en : n.texto, x, y + r + 14);
     });
   }
 
@@ -148,7 +263,8 @@
 
   leerColores(); medir();
   window.addEventListener("resize", () => { medir(); redibujarSiQuieto(); });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { leerColores(); redibujarSiQuieto(); });
+  document.addEventListener("tema", () => { leerColores(); redibujarSiQuieto(); });
+  document.addEventListener("idioma", redibujarSiQuieto);
   preferencia.addEventListener("change", (e) => { quieto = e.matches; arrancar(); });
   document.fonts && document.fonts.ready.then(() => dibujar(quieto ? 0 : performance.now()));
 
@@ -209,13 +325,13 @@
           const d = Math.hypot(x + CELDA_X / 2 - raton.x, y + CELDA_Y / 2 - raton.y);
           if (d < RADIO_RATON) v += 0.45 * (1 - d / RADIO_RATON);
         }
-        if (v < 0.42) continue;
-        const nivel = Math.min(1, (v - 0.42) / 0.4);
+        if (v < 0.48) continue;
+        const nivel = Math.min(1, (v - 0.48) / 0.4);
         const semilla = semillas[f * columnas + c];
         const caracter = semilla < 0.04
           ? HEX[Math.floor((semilla * 1000 + t * 0.004) % 16)]
           : RAMPA[Math.min(RAMPA.length - 1, Math.floor(nivel * RAMPA.length))];
-        ctx.globalAlpha = 0.07 + nivel * 0.33;
+        ctx.globalAlpha = 0.04 + nivel * 0.16;
         ctx.fillText(caracter, x, y);
       }
     }
@@ -242,7 +358,7 @@
   window.addEventListener("resize", () => { medir(); if (quieto) dibujar(0); else ultimo = -Infinity; });
   window.addEventListener("pointermove", (e) => { raton.x = e.clientX; raton.y = e.clientY; }, { passive: true });
   document.addEventListener("pointerleave", () => { raton.x = raton.y = -9999; });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { leerColor(); if (quieto) dibujar(0); else ultimo = -Infinity; });
+  document.addEventListener("tema", () => { leerColor(); if (quieto) dibujar(0); else ultimo = -Infinity; });
   preferencia.addEventListener("change", (e) => { quieto = e.matches; arrancar(); });
   document.fonts && document.fonts.ready.then(() => { if (quieto) dibujar(0); });
   arrancar();
