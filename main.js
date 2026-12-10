@@ -155,7 +155,8 @@
   arrancar();
 })();
 
-// Fondo de toda la página: puntos que derivan despacio y se unen cuando están cerca.
+// Fondo de toda la página: campo de caracteres estilo terminal que se ilumina con ondas
+// lentas; alrededor del ratón los caracteres se encienden.
 (function () {
   const canvas = document.getElementById("fondo");
   if (!canvas) return;
@@ -163,77 +164,86 @@
   const preferencia = window.matchMedia("(prefers-reduced-motion: reduce)");
   let quieto = preferencia.matches;
   let fotograma = null;
-  let ancho = 0, alto = 0, dpr = 1, color = "", puntos = [];
-  const DISTANCIA = 130;
+  let ancho = 0, alto = 0, dpr = 1, color = "", columnas = 0, filas = 0;
+  let ultimo = -Infinity;
+  const raton = { x: -9999, y: -9999 };
+  const CELDA_X = 14, CELDA_Y = 18, PASO_MS = 70, RADIO_RATON = 140;
+  const RAMPA = [".", ":", "-", "=", "+", "*", "#"];
+  const HEX = "0123456789abcdef";
+  let semillas = new Float32Array(0);
 
   function leerColor() {
     color = getComputedStyle(document.documentElement).getPropertyValue("--acento").trim();
   }
 
-  function crearPuntos() {
-    // Densidad según el área visible: unos 70 en escritorio, menos en móvil.
-    const total = Math.max(24, Math.min(80, Math.round((ancho * alto) / 16000)));
-    puntos = Array.from({ length: total }, () => ({
-      x: Math.random() * ancho, y: Math.random() * alto,
-      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25,
-    }));
-  }
-
   function medir() {
-    const anterior = { ancho, alto };
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     ancho = window.innerWidth; alto = window.innerHeight;
     canvas.width = ancho * dpr; canvas.height = alto * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!puntos.length) { crearPuntos(); return; }
-    // Al cambiar el tamaño se recolocan en proporción en lugar de volver a crearlos.
-    puntos.forEach((p) => {
-      p.x = (p.x / (anterior.ancho || 1)) * ancho;
-      p.y = (p.y / (anterior.alto || 1)) * alto;
-    });
+    columnas = Math.ceil(ancho / CELDA_X); filas = Math.ceil(alto / CELDA_Y);
+    // Una semilla fija por celda: decide qué celdas muestran un dígito hexadecimal.
+    semillas = Float32Array.from({ length: columnas * filas }, () => Math.random());
   }
 
-  function dibujar() {
+  // Intensidad entre 0 y 1: suma de ondas que se desplazan con el tiempo.
+  function intensidad(c, f, t) {
+    const s = t * 0.00035;
+    const v =
+      Math.sin(c * 0.11 + s * 1.7) * Math.cos(f * 0.17 - s * 1.1) +
+      Math.sin((c + f) * 0.06 - s * 1.3) +
+      Math.cos(Math.hypot(c - columnas * 0.7, f - filas * 0.3) * 0.12 - s * 2.2) * 0.8;
+    return (v + 2.8) / 5.6;
+  }
+
+  function dibujar(t) {
     ctx.clearRect(0, 0, ancho, alto);
-    ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = 1;
-    for (let i = 0; i < puntos.length; i++) {
-      const a = puntos[i];
-      if (!quieto) {
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < 0 || a.x > ancho) { a.vx *= -1; a.x = Math.min(Math.max(a.x, 0), ancho); }
-        if (a.y < 0 || a.y > alto) { a.vy *= -1; a.y = Math.min(Math.max(a.y, 0), alto); }
-      }
-      for (let j = i + 1; j < puntos.length; j++) {
-        const b = puntos[j];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < DISTANCIA) {
-          ctx.globalAlpha = 0.2 * (1 - d / DISTANCIA);
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.fillStyle = color;
+    ctx.font = '12px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    for (let f = 0; f < filas; f++) {
+      for (let c = 0; c < columnas; c++) {
+        let v = intensidad(c, f, t);
+        const x = c * CELDA_X, y = f * CELDA_Y;
+        if (!quieto) {
+          const d = Math.hypot(x + CELDA_X / 2 - raton.x, y + CELDA_Y / 2 - raton.y);
+          if (d < RADIO_RATON) v += 0.45 * (1 - d / RADIO_RATON);
         }
+        if (v < 0.42) continue;
+        const nivel = Math.min(1, (v - 0.42) / 0.4);
+        const semilla = semillas[f * columnas + c];
+        const caracter = semilla < 0.04
+          ? HEX[Math.floor((semilla * 1000 + t * 0.004) % 16)]
+          : RAMPA[Math.min(RAMPA.length - 1, Math.floor(nivel * RAMPA.length))];
+        ctx.globalAlpha = 0.07 + nivel * 0.33;
+        ctx.fillText(caracter, x, y);
       }
-      ctx.globalAlpha = 0.4;
-      ctx.beginPath(); ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
 
-  function bucle() {
-    dibujar();
+  function bucle(t) {
+    // A unos 14 fotogramas por segundo: suficiente para ver el movimiento y barato.
+    if (t - ultimo >= PASO_MS) { dibujar(t); ultimo = t; }
     fotograma = requestAnimationFrame(bucle);
   }
 
   function arrancar() {
     if (quieto) {
       if (fotograma !== null) { cancelAnimationFrame(fotograma); fotograma = null; }
-      dibujar();
+      dibujar(0);
     } else if (fotograma === null) {
+      ultimo = -Infinity;
       fotograma = requestAnimationFrame(bucle);
     }
   }
 
   leerColor(); medir();
-  window.addEventListener("resize", () => { medir(); if (quieto) dibujar(); });
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { leerColor(); if (quieto) dibujar(); });
+  window.addEventListener("resize", () => { medir(); if (quieto) dibujar(0); else ultimo = -Infinity; });
+  window.addEventListener("pointermove", (e) => { raton.x = e.clientX; raton.y = e.clientY; }, { passive: true });
+  document.addEventListener("pointerleave", () => { raton.x = raton.y = -9999; });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { leerColor(); if (quieto) dibujar(0); else ultimo = -Infinity; });
   preferencia.addEventListener("change", (e) => { quieto = e.matches; arrancar(); });
+  document.fonts && document.fonts.ready.then(() => { if (quieto) dibujar(0); });
   arrancar();
 })();
